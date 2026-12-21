@@ -28,8 +28,12 @@ def main() -> None:
         or "/output"
     )
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
+    out_path = os.path.join(out_dir, "entry.txt")
+    tmp_path = out_path + ".tmp"
+    with open(tmp_path, "w", encoding="utf-8", newline="") as fh:
         fh.write(LINE)
+    os.chmod(tmp_path, 0o644)
+    os.replace(tmp_path, out_path)
 
 
 if __name__ == "__main__":
